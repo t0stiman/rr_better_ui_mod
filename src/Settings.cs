@@ -7,7 +7,7 @@ public sealed class Settings
 	[ModSetting("Show max capacity on cargo wagons, tenders, diesel locomotives, coaling towers and diesel fuel stands")]
 	public bool ShowComsumablesCapacity = true;
 	
-	[ModSetting("Show a button in the 'Employees' menu that takes you to the steam profile of the selected player")]
+	[ModSetting("Show a button in player details menu to open the steam profile of the player")]
 	public bool ShowSteamProfileButton = true;
 	
 	[ModSetting("Setting the reverser to -10% will sometimes make the control window show 'N', and sometimes -10. This tweak makes it consistently show -10.")]
