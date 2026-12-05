@@ -19,12 +19,14 @@
 		<Reference Include="Unity.TextMeshPro" />
 		<Reference Include="UnityEngine.CoreModule" />
 		<Reference Include="UnityEngine.UI" />
+		<Reference Include="UnityEngine.TextRenderingModule" />
 
 		<!-- others-->
 		<Reference Include="KeyValue.Runtime" />
 		<Reference Include="com.rlabrecque.steamworks.net" />
 		<Reference Include="Heathen.Steamworks" />
 		<Reference Include="Serilog" />
+		<Reference Include="RailroaderModSettings" />
 
 		<!-- Nuget -->
 		<PackageReference Include="Krafs.Publicizer" Version="2.2.1">
