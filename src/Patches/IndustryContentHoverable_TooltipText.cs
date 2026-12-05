@@ -11,7 +11,7 @@ public class IndustryContentHoverable_TooltipText_Patch
 {
 	private static void Postfix(ref string __result, IndustryContentHoverable __instance)
 	{
-		if (!ModEntryPoint.MySettings!.ShowComsumablesCapacity)
+		if (!ModEntryPoint.MySettings!.ShowConsumablesCapacity)
 		{
 			return;
 		}
@@ -27,8 +27,8 @@ public class IndustryContentHoverable_TooltipText_Patch
 			
 			var quantity = storage.QuantityInStorage(load);
 			
-			// max capacity is shown when the thing isn't empty or full
-			if (quantity == 0 || quantity >= capacity)
+			// max capacity is shown when the thing isn't full
+			if (quantity >= capacity)
 			{
 				continue;
 			}
