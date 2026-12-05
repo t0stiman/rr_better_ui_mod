@@ -3,12 +3,11 @@ using Model.Definition.Data;
 using Model.Ops;
 using Model.Ops.Definition;
 using RollingStock;
-using UnityEngine;
 
 namespace better_ui_mod.Patches;
 
 /// <summary>
-/// Show fill percentage and capacity on tenders, freight wagons and diesel locomotives
+/// Show capacity on tenders, freight wagons and diesel locomotives
 /// Contains contributions by Kakashi Hatake and Percival Binglebottom
 /// </summary>
 [HarmonyPatch(typeof(CarPickable), nameof(CarPickable.TooltipText))]
@@ -16,31 +15,38 @@ public class CarPickable_TooltipText_Patch
 {
 	private static void Postfix(ref string __result, CarPickable __instance)
 	{
-		if (!ModEntryPoint.MySettings!.ShowComsumablesPercent)
+		if (!ModEntryPoint.MySettings!.ShowComsumablesCapacity)
 		{
 			return;
 		}
 
-		for (var loadSlotNr = 0; loadSlotNr < __instance.car.Definition.LoadSlots.Count; loadSlotNr++)
+		foreach ((LoadSlot slot, int index) displayOrderLoadSlot in __instance.car.Definition.DisplayOrderLoadSlots())
 		{
-			LoadSlot loadSlot = __instance.car.Definition.LoadSlots[loadSlotNr];
-			var loadInfo = __instance.car.GetLoadInfo(loadSlotNr);
+			LoadSlot slot = displayOrderLoadSlot.slot;
+			CarLoadInfo? loadInfo = __instance.car.GetLoadInfo(displayOrderLoadSlot.index);
 			if (!loadInfo.HasValue)
 			{
 				continue;
 			}
 			
 			Load load = CarLoadLibrary.GetLoad(loadInfo.Value.LoadId);
-			string unitText = Stuff.UnitToText(load.units);
+			if (load == null)
+			{
+				continue;
+			}
 			
-			var capacityText = Stuff.GetCapacityText(load.units, loadSlot.MaximumCapacity);
 			var quantity = loadInfo.Value.Quantity;
-			var fillPercentage = Mathf.RoundToInt(quantity / loadSlot.MaximumCapacity * 100);
 			
 			// max capacity is shown when car isn't empty or full
-			var maxCapacityText = fillPercentage != 0 && fillPercentage != 100 ? $" / {capacityText}" : "";
+			if (quantity == 0 || quantity >= slot.MaximumCapacity)
+			{
+				continue;
+			}
 			
-			__result = __result.Replace($" {unitText} {load.description}", $"{maxCapacityText} {unitText} {load.description} ({fillPercentage}%)");
+			string unitText = Stuff.UnitToText(load.units);
+			string capacityText = Stuff.GetCapacityText(load.units, slot.MaximumCapacity);
+			
+			__result = __result.Replace($"{unitText} {load.description}", $"/ {capacityText} {unitText} {load.description}");
 		}
 	}
 }

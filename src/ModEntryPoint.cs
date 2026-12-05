@@ -2,6 +2,7 @@
 using System.Reflection;
 using HarmonyLib;
 using Railroader.Modding;
+using RailroaderModSettings;
 
 namespace better_ui_mod;
 
@@ -15,12 +16,16 @@ public sealed class ModEntryPoint : IModEntryPoint
 	{
 		Context = context;
 		
-		MySettings = new Settings();
-		
 		try
 		{
 			harmony = new Harmony(context.ModIdentifier);
 			harmony.PatchAll(Assembly.GetExecutingAssembly());
+			
+			MySettings = SettingsRegistry.Register<Settings>(
+					Context.ModIdentifier,
+					"Better UI mod"
+				)
+				.GetValues<Settings>();
 		}
 		catch (Exception ex)
 		{
