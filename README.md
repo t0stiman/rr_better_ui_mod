@@ -8,8 +8,8 @@ All tweaks are off by default and can be enabled from the mod's settings menu (c
 
 - Show max capacity on cargo wagons, tenders, diesel locomotives, coaling towers and diesel fuel stands
 - Miscellaneous small fixes in hover menus
-- Show a button in player details menu to open the steam profile of the player
 - Setting the reverser to -10% will sometimes make the control window show 'N', and sometimes -10. This tweak makes it consistently show -10.
+- Show a button in player details menu to open the steam profile of the player
 
 ## How to install
 

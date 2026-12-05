@@ -8,7 +8,7 @@ namespace better_ui_mod.Patches;
 /// <summary>
 /// - consistently add a space between value and unit
 /// - no comma in gallons numbers
-/// Only in use on car pickables when ShowComsumablesCapacity is false 
+/// Only in use on car pickables when ShowConsumablesCapacity is false 
 /// </summary>
 [HarmonyPatch(typeof(CarOpsExtensions), nameof(CarOpsExtensions.LoadString))]
 public class CarOpsExtensions_LoadString_Patch

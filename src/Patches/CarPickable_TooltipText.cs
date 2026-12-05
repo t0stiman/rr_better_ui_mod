@@ -15,7 +15,7 @@ public class CarPickable_TooltipText_Patch
 {
 	private static void Postfix(ref string __result, CarPickable __instance)
 	{
-		if (!ModEntryPoint.MySettings!.ShowComsumablesCapacity)
+		if (!ModEntryPoint.MySettings!.ShowConsumablesCapacity)
 		{
 			return;
 		}
@@ -37,8 +37,8 @@ public class CarPickable_TooltipText_Patch
 			
 			var quantity = loadInfo.Value.Quantity;
 			
-			// max capacity is shown when car isn't empty or full
-			if (quantity == 0 || quantity >= slot.MaximumCapacity)
+			// max capacity is shown when car isn't full
+			if (quantity >= slot.MaximumCapacity)
 			{
 				continue;
 			}
