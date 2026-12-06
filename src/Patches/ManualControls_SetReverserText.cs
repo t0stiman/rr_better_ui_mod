@@ -6,7 +6,7 @@ using UnityEngine;
 namespace better_ui_mod.Patches;
 
 /// <summary>
-/// Setting the reverser to -10% will sometimes make the control window show 'N', and sometimes -10. This tweak makes it consistently show -10.
+/// Setting the reverser to 10% will sometimes make the control window show 'N', and sometimes 10. This tweak makes it consistently show 10.
 /// </summary>
 [HarmonyPatch(typeof(ManualControls), nameof(ManualControls.SetReverserText))]
 public class ManualControls_SetReverserText_Patch
@@ -19,20 +19,16 @@ public class ManualControls_SetReverserText_Patch
 		}
 
 		var reverserAbs = Mathf.Abs(abstractReverser);
-		if (reverserAbs > 0.99 && reverserAbs < 0.10000000149011612)
+		if (reverserAbs < 0.09 || reverserAbs > 0.11) { return; }
+		
+		int num = Mathf.RoundToInt(abstractReverser * 100f);
+		if (num < 0)
 		{
-			int num = Mathf.RoundToInt(abstractReverser * 100f);
-			if (num < 0)
-			{
-				if (num == -100)
-					text.SetText("-1<mspace=0.6em>00</mspace>");
-				else
-					text.SetText("-<mspace=0.6em>{0}</mspace>", (float) -num);
-			}
-			else if (num == 100)
-				text.SetText("1<mspace=0.6em>00</mspace>");
-			else
-				text.SetText("<mspace=0.6em>{0}</mspace>", (float) num);
+			text.SetText("-<mspace=0.6em>{0}</mspace>", -num);
+		}
+		else
+		{
+			text.SetText("<mspace=0.6em>{0}</mspace>", num);
 		}
 	}
 }
