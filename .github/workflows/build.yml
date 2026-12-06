@@ -56,7 +56,7 @@ jobs:
       - name: Copy files
         run: |
           mkdir -p artifact/${DLL_NAME}
-          cp -t artifact Info.json LICENSE README.md bin/Release/net472/${DLL_NAME}.dll bin/Release/net472/0Harmony.dll
+          cp -t artifact/${DLL_NAME} Info.json LICENSE README.md bin/Release/net472/${DLL_NAME}.dll bin/Release/net472/0Harmony.dll
 
       - name: Upload mod files
         uses: actions/upload-artifact@v7
