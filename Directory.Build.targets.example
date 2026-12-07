@@ -15,7 +15,6 @@
 		<!-- Copy to mods folder -->
 		<Copy SourceFiles="
             $(TargetPath);
-            $(TargetDir)/0Harmony.dll;
             README.md;
             Info.json;
             LICENSE"
